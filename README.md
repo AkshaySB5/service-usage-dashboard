@@ -35,4 +35,4 @@ Run `python3 -m unittest test_data` for the data-handling checks. The API uses o
 
 **With more time:** I would make the trend thresholds configurable to match a team's SLOs.
 
-Before submitting, publish this repository publicly and complete the form's own-work attestation yourself.
+Complete the submission form's own-work attestation yourself.
