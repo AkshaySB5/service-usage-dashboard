@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usage overview · Northstar</title>
+  <style>
+    :root{--ink:#18251f;--muted:#738078;--line:#e7ece8;--paper:#fff;--wash:#f5f7f4;--green:#18794e;--mint:#e5f4ec;--amber:#a56813;--red:#be5342;--shadow:0 8px 28px #23352c0a}
+    *{box-sizing:border-box}body{margin:0;background:#f7f8f6;color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(28px,calc((100vw - 1240px)/2));gap:12px}
+    .logo{width:30px;height:30px;border-radius:9px;background:#1e6c49;color:white;display:grid;place-items:center;font-weight:800;font-size:16px}.brand{font-weight:700;letter-spacing:-.2px}.crumb{color:#a0aaa3;margin:0 4px}.section{font-weight:600;color:#526057}.header-right{margin-left:auto;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px}.live{width:7px;height:7px;background:#31a36d;border-radius:50%}
+    main{width:min(100%,1320px);margin:0 auto;padding:36px 28px 64px;min-width:0}.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:25px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#728078;font-weight:700;margin-bottom:7px}h1{margin:0;font-size:27px;letter-spacing:-.8px} .subtitle{margin:7px 0 0;color:var(--muted)}.range-note{color:#67746c;font-size:12px;text-align:right}
+    .filters{display:flex;align-items:center;gap:10px;background:#fff;padding:12px;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:18px;flex-wrap:wrap}.control{height:38px;border:1px solid #e3e9e4;border-radius:8px;padding:0 11px;background:#fff;color:var(--ink);font:inherit;min-width:155px}.control:focus{outline:2px solid #b7d9c7;outline-offset:1px}input.control{min-width:205px}.filter-label{font-size:12px;color:var(--muted);padding-left:5px}.reset{border:0;background:none;color:var(--green);font-weight:650;cursor:pointer;padding:8px 10px}.spacer{flex:1}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.card{padding:18px 19px 16px;min-height:124px}.card-top{display:flex;align-items:center;justify-content:space-between;color:#6e7b72;font-size:12px;font-weight:600}.icon{height:27px;width:27px;border-radius:8px;background:#f0f4f0;display:grid;place-items:center;color:#417457;font-size:14px}.metric{font-weight:700;letter-spacing:-.8px;font-size:27px;margin:11px 0 2px}.caption{font-size:11px;color:#879189}.good{color:var(--green)}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;align-items:start;gap:16px;margin-bottom:18px}.panel{padding:19px 20px}.panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}.panel h2{font-size:14px;margin:0;font-weight:700}.panel-sub{font-size:11px;color:var(--muted);margin-top:3px}.legend{font-size:11px;color:#849087;display:flex;gap:13px}.legend span:before{content:"";display:inline-block;width:7px;height:7px;background:#2a8c5c;border-radius:2px;margin-right:5px}.legend .err:before{background:#e7b66b}
+    .grid>article.panel{align-self:start;height:fit-content;padding-bottom:9px}
+    #chart{height:180px;width:100%;display:block;overflow:visible}.axis{stroke:#edf0ed;stroke-width:1}.label{fill:#879189;font-size:10px}.bar{fill:#319463}.bar:hover{fill:#1d7047}.tooltip{font-size:10px;fill:#33443a}
+    .callout{border:1px solid #f0e3ca;background:#fffaf1;border-radius:10px;padding:12px 13px;margin-bottom:10px}.callout-title{font-size:12px;font-weight:700;color:#78551f;margin-bottom:4px}.callout-copy{font-size:11px;color:#776a54;line-height:1.5}.insight{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:11px 1px 2px;font-size:12px}.insight span:first-child{color:var(--muted)}.insight strong{font-weight:650}
+    .trend-card{border:1px solid #dcebe1;background:#f7fbf8;border-radius:10px;padding:12px 13px;margin:12px 0 15px}.trend-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#4d765e;font-weight:700}.trend-title{font-size:13px;font-weight:700;margin:5px 0 3px}.trend-copy{font-size:11px;color:#65736a;line-height:1.5}.trend-stats{display:flex;gap:16px;margin-top:10px}.trend-stat{font-size:10px;color:#7b877f}.trend-stat strong{display:block;font-size:12px;color:#2e4035;margin-top:2px}.trend-action{border:0;background:none;color:var(--green);font:inherit;font-size:11px;font-weight:600;padding:10px 0 0;cursor:pointer}.trend-empty{font-size:11px;color:var(--muted);background:#f7f9f7;border-radius:9px;padding:13px;line-height:1.5}
+    .table-panel{padding:0;overflow:hidden}.table-head{padding:18px 20px 14px;display:flex;align-items:center;justify-content:space-between}.table-head h2{font-size:14px;margin:0}.table-head small{color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}thead{background:#fafbfa;color:#7a857d;font-size:10px;text-transform:uppercase;letter-spacing:.55px}th{font-weight:650;text-align:right;padding:11px 17px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:20px}td{text-align:right;padding:12px 17px;border-bottom:1px solid #eff2ef;color:#46534a}tbody tr:last-child td{border-bottom:0}.service-cell{font-weight:650;color:#27372e}.region{font-size:11px;color:#88938b;margin-left:8px}.pill{font-size:10px;padding:3px 7px;border-radius:20px;background:#edf6f0;color:#24734a}.warn-pill{background:#fff4e0;color:#93621d}.bad-val{color:#bb5642}.empty{text-align:center;color:var(--muted);padding:35px}
+    .coverage-panel{margin-bottom:16px;padding:18px 20px}.coverage-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}.coverage-top h2{font-size:14px;margin:0}.coverage-top p{font-size:11px;color:var(--muted);margin:3px 0 0}.coverage-summary{font-size:11px;color:#66746a}.coverage-summary strong{color:var(--ink)}.coverage-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}.coverage-table{border-collapse:separate;border-spacing:0;font-size:10px;white-space:nowrap;min-width:max-content}.coverage-table th,.coverage-table td{padding:6px 4px;text-align:center;border-bottom:1px solid #eff2ef}.coverage-table th{background:#fafbfa;color:#7c877f;font-size:9px;min-width:22px}.coverage-table th:first-child,.coverage-table td:first-child{text-align:left;padding-left:11px;padding-right:12px;background:#fff;min-width:118px}.coverage-table th:first-child{background:#fafbfa}.coverage-service{font-weight:650;color:#35453a}.coverage-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#42a36c;vertical-align:middle}.coverage-dot.missing{background:#e0a143;box-shadow:0 0 0 2px #fff0d5}.coverage-legend{display:flex;gap:14px;color:var(--muted);font-size:10px;margin-top:9px}.coverage-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#42a36c;margin-right:5px}.coverage-legend .missing-key{background:#e0a143}
+    .table-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.page-size{display:flex;align-items:center;gap:7px}.page-size select{height:30px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);padding:0 7px}.pager{display:flex;align-items:center;gap:9px}.pager button{height:30px;min-width:62px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}.pager button:disabled{color:#aab2ac;cursor:default}.page-label{min-width:60px;text-align:center;color:#47544b}
+    .side-panel{display:grid;gap:14px;min-width:0}.side-section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);min-width:0}.service-cell,td,th{font-variant-numeric:tabular-nums}.table-wrap tbody tr:hover{background:#f8faf8}
+    footer{text-align:center;font-size:11px;color:#96a098;padding:16px}.status{font-size:11px;color:var(--muted)}
+    @media(max-width:1180px){main{padding-left:24px;padding-right:24px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.side-panel{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.range-note{display:none}}
+    @media(max-width:700px){header{padding:0 16px}main{padding:24px 15px 40px}.top{align-items:flex-start}.cards{gap:9px}.card{padding:14px;min-height:112px}.metric{font-size:23px}.filters .control{flex:1;min-width:130px}.filters input.control{min-width:100%}.spacer{display:none}.panel{padding:16px}.grid{gap:11px}.side-panel{grid-template-columns:1fr}.coverage-panel{padding:14px}.table-footer{flex-wrap:wrap}.status{display:none}}
+    @media(max-width:430px){.cards{grid-template-columns:1fr 1fr}.card{padding:12px;min-height:106px}.metric{font-size:20px}.top h1{font-size:24px}.page-size{gap:5px}.pager{gap:5px}.pager button{min-width:56px}}
+  </style>
+</head>
+<body>
+  <header><div class="logo">N</div><div class="brand">Northstar</div><span class="crumb">/</span><div class="section">Usage</div><div class="header-right"><span class="live"></span>Updated just now</div></header>
+  <main>
+    <div class="top"><div><div class="eyebrow">Operations · Daily briefing</div><h1>Usage overview</h1><p class="subtitle">A clear view of service health, volume and spend.</p></div><div class="range-note">OCT 2026<br><strong>30 days of activity</strong></div></div>
+    <section class="filters" aria-label="Dashboard filters"><span class="filter-label">FILTER BY</span><select id="service" class="control" aria-label="Service"><option value="all">All services</option></select><input id="from" class="control" type="date" aria-label="From date"><input id="to" class="control" type="date" aria-label="To date"><input id="q" class="control" placeholder="Search service or region" aria-label="Search service or region"><span class="spacer"></span><button class="reset" id="reset">Reset filters</button></section>
+    <section class="cards" aria-label="Key metrics">
+      <article class="card"><div class="card-top">Requests <span class="icon">↗</span></div><div id="requests" class="metric">—</div><div class="caption">successful + failed requests</div></article>
+      <article class="card"><div class="card-top">Error rate <span class="icon">⌁</span></div><div id="errorRate" class="metric">—</div><div id="errorsCaption" class="caption">Across selected services</div></article>
+      <article class="card"><div class="card-top">Tracked spend <span class="icon">$</span></div><div id="cost" class="metric">—</div><div id="costCaption" class="caption">Valid cost entries only</div></article>
+      <article class="card"><div class="card-top">Avg. p95 latency <span class="icon">◷</span></div><div id="latency" class="metric">—</div><div class="caption">Mean of available daily p95 values</div></article>
+    </section>
+    <section class="grid">
+      <article class="panel"><div class="panel-heading"><div><h2>Daily request volume</h2><div class="panel-sub">Requests per day across selected services</div></div><div class="legend"><span>Requests</span></div></div><svg id="chart" viewBox="0 0 720 205" preserveAspectRatio="none" role="img" aria-label="Daily request volume chart"></svg></article>
+      <aside class="side-panel"><section class="side-section"><div class="panel-heading"><div><h2>Trend watch</h2><div class="panel-sub">Latest 7 days vs previous 7</div></div><span class="icon">↗</span></div><div id="trendWatch"></div></section><section class="side-section"><div class="panel-heading"><div><h2>Data quality</h2><div class="panel-sub">Checks worth knowing about</div></div><span class="icon">✳</span></div><div id="alert"></div><div id="observations"></div></section></aside>
+    </section>
+    <section class="panel coverage-panel"><div class="coverage-top"><div><h2>Service-day coverage</h2><p>Quickly spot missing records across the selected date range.</p></div><div class="coverage-summary" id="coverageSummary">Loading coverage…</div></div><div class="coverage-wrap"><table class="coverage-table" id="coverageTable"></table></div><div class="coverage-legend"><span><i></i>Record present</span><span><i class="missing-key"></i>Missing record</span></div></section>
+    <section class="panel table-panel"><div class="table-head"><div><h2>Service activity</h2><small id="tableCount">Loading records…</small></div><div class="status">Sorted by date · newest first</div></div><div class="table-wrap"><table><thead><tr><th>Service / region</th><th>Date</th><th>Requests</th><th>Errors</th><th>Error rate</th><th>p95 latency</th><th>Cost</th></tr></thead><tbody id="rows"></tbody></table></div><div class="table-footer"><label class="page-size" for="pageSize">Rows<select id="pageSize" aria-label="Rows per page"><option>10</option><option>20</option><option>50</option></select>per page</label><div class="pager"><span class="page-label" id="pageLabel" aria-live="polite">0 records</span><button id="prevPage" type="button" aria-label="Previous page">Previous</button><button id="nextPage" type="button" aria-label="Next page">Next</button></div></div></section>
+    <footer>Source: supplied service usage dataset · Values reflect recorded data; gaps are left visible.</footer>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    const fmt = n => new Intl.NumberFormat('en-US').format(n);
+    const money = n => '$' + Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    let services = [], currentPage = 0, displayedRecords = [];
+    async function load(){
+      const p = new URLSearchParams();
+      if($('service').value) p.set('service',$('service').value);
+      if($('from').value) p.set('from',$('from').value);
+      if($('to').value) p.set('to',$('to').value);
+      if($('q').value.trim()) p.set('q',$('q').value.trim());
+      const data = await (await fetch('/api/usage?'+p)).json();
+      if(!services.length){services=data.services; for(const name of services){const o=document.createElement('option');o.value=name;o.textContent=name.replace(/\b\w/g,c=>c.toUpperCase());$('service').append(o)}}
+      // Let the matrix work with an already-running older local API process too.
+      if(!data.coverage){const cp=new URLSearchParams();if($('from').value)cp.set('from',$('from').value);if($('to').value)cp.set('to',$('to').value);const all=await(await fetch('/api/usage?'+cp)).json();data.coverage=coverageFromRecords(all.records,data.services)}
+      render(data);
+    }
+    function coverageFromRecords(records,serviceList){
+      const dates=[...new Set(records.map(r=>r.date))].sort(),present=Object.fromEntries(serviceList.map(s=>[s,Object.fromEntries(dates.map(d=>[d,false]))]));
+      for(const r of records)if(present[r.service])present[r.service][r.date]=true;
+      return{dates,services:serviceList,present,missing:Object.values(present).reduce((n,days)=>n+Object.values(days).filter(v=>!v).length,0)};
+    }
+    function render({summary:s,records,services,trend_watch,coverage}){
+      displayedRecords=records;
+      $('requests').textContent=fmt(s.requests); $('errorRate').textContent=(s.error_rate*100).toFixed(2)+'%';
+      $('errorsCaption').textContent=fmt(s.errors)+' errors recorded'; $('cost').textContent=money(s.cost_usd);
+      $('costCaption').textContent=s.invalid_costs?`${s.invalid_costs} invalid cost excluded`:'Valid cost entries only';
+      $('latency').textContent=s.avg_p95_ms===null?'—':fmt(s.avg_p95_ms)+' ms';
+      $('tableCount').textContent=`${records.length} records · ${s.days} active days`;
+      drawChart(records); drawInsights(records,s); drawTrend(trend_watch); drawCoverage(coverage); drawRows(records);
+    }
+    function drawChart(records){
+      const daily={}; for(const r of records) daily[r.date]=(daily[r.date]||0)+r.requests;
+      const entries=Object.entries(daily).sort(([a],[b])=>a.localeCompare(b));
+      const svg=$('chart'),W=720,H=180,L=8,R=8,T=8,B=25,plotH=H-T-B,plotW=W-L-R,max=Math.max(1,...entries.map(x=>x[1]));
+      let out=''; for(let i=0;i<4;i++){let y=T+plotH*i/3;out+=`<line class="axis" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/>`}
+      const gap=entries.length?plotW/entries.length:0,bw=Math.max(3,gap*.58);
+      entries.forEach(([d,v],i)=>{const h=v/max*(plotH-5),x=L+i*gap+(gap-bw)/2,y=T+plotH-h;out+=`<rect class="bar" x="${x}" y="${y}" width="${bw}" height="${h}" rx="2"><title>${d}: ${fmt(v)} requests</title></rect>`;if(i===0||i===entries.length-1||i%Math.max(1,Math.ceil(entries.length/6))===0)out+=`<text class="label" text-anchor="middle" x="${x+bw/2}" y="${H-8}">${d.slice(8)}</text>`});
+      svg.innerHTML=out;
+    }
+    function drawInsights(records,s){
+      let alert='';
+      if(s.invalid_costs) alert=`<div class="callout"><div class="callout-title">One cost entry needs review</div><div class="callout-copy">A negative cost is excluded from tracked spend. Check the source record before reconciling the bill.</div></div>`;
+      else if(s.incomplete_days.length) alert=`<div class="callout"><div class="callout-title">Data coverage is incomplete</div><div class="callout-copy">${s.incomplete_days.length} day${s.incomplete_days.length>1?'s':''} have fewer service records than expected.</div></div>`;
+      else alert=`<div class="callout"><div class="callout-title">Coverage looks complete</div><div class="callout-copy">No invalid cost entries in the current selection.</div></div>`;
+      const sorted=[...records].filter(r=>r.p95_ms!==null).sort((a,b)=>b.p95_ms-a.p95_ms), top=sorted[0];
+      $('alert').innerHTML=alert;
+      $('observations').innerHTML=`<div class="insight"><span>Highest p95 observed</span><strong>${top?fmt(top.p95_ms)+' ms':'—'}</strong></div><div class="insight"><span>Service</span><strong>${top?top.service:'—'}</strong></div><div class="insight"><span>Records shown</span><strong>${records.length}</strong></div>`;
+    }
+    function drawTrend(watch){
+      const target=$('trendWatch');
+      if(!watch.available){target.innerHTML=`<div class="trend-empty">${watch.reason}</div>`;return}
+      if(!watch.signals.length){target.innerHTML='<div class="trend-empty">No service crossed the watch thresholds in this period. This compares weekly error rate and p95 latency for services with at least five days of data in each week.</div>';return}
+      const s=watch.signals[0], prev=s.before, now=s.recent;
+      const error=s.error_delta_pp>=0.25?`Error rate rose ${prev.error_rate.toFixed(2)}% → ${now.error_rate.toFixed(2)}%`:'Error rate stayed below the alert threshold';
+      const latency=s.latency_change_pct>=25?`p95 latency rose ${fmt(Math.round(prev.p95_ms))} → ${fmt(Math.round(now.p95_ms))} ms`:'p95 latency stayed below the alert threshold';
+      target.innerHTML=`<div class="trend-card"><div class="trend-kicker">Needs a closer look · ${watch.recent_start}–${watch.recent_end}</div><div class="trend-title">${s.service} is getting worse</div><div class="trend-copy">${error}. ${latency}.</div><div class="trend-stats"><div class="trend-stat">Recent volume<strong>${fmt(now.requests)} req</strong></div><div class="trend-stat">Compared with<strong>${watch.prior_start}–${watch.prior_end}</strong></div></div><button class="trend-action" id="focusTrend">Filter to ${s.service} →</button></div>${watch.signals.length>1?`<div class="trend-copy">${watch.signals.length-1} more service${watch.signals.length>2?'s':''} crossed a watch threshold.</div>`:''}`;
+      $('focusTrend').addEventListener('click',()=>{$('service').value=s.service;load()});
+    }
+    function drawCoverage(coverage){
+      $('coverageSummary').innerHTML=coverage.missing?`<strong>${coverage.missing}</strong> missing service-day${coverage.missing===1?'':'s'}`:'<strong>Complete</strong> · all service-days present';
+      let html='<thead><tr><th>Service</th>'+coverage.dates.map(d=>`<th title="${d}">${d.slice(8)}</th>`).join('')+'</tr></thead><tbody>';
+      for(const service of coverage.services){
+        const count=Object.values(coverage.present[service]).filter(Boolean).length;
+        html+=`<tr><td class="coverage-service">${service}<span class="region">${count}/${coverage.dates.length}</span></td>`+coverage.dates.map(day=>{const exists=coverage.present[service][day];return `<td><span class="coverage-dot ${exists?'':'missing'}" title="${service} · ${day}: ${exists?'record present':'missing record'}" aria-label="${service} ${day}: ${exists?'present':'missing'}"></span></td>`}).join('')+'</tr>';
+      }
+      $('coverageTable').innerHTML=html+'</tbody>';
+    }
+    function drawRows(records){
+      const body=$('rows'),ordered=records.slice().sort((a,b)=>b.date.localeCompare(a.date)||a.service.localeCompare(b.service));
+      const pageSize=Number($('pageSize').value),pageCount=Math.max(1,Math.ceil(ordered.length/pageSize));
+      currentPage=Math.min(currentPage,pageCount-1);
+      const start=currentPage*pageSize,visible=ordered.slice(start,start+pageSize);
+      if(!visible.length)body.innerHTML='<tr><td class="empty" colspan="7">No records match these filters.</td></tr>';
+      else body.innerHTML=visible.map(r=>`<tr><td><span class="service-cell">${r.service}</span><span class="region">${r.region}</span></td><td>${r.date}</td><td>${fmt(r.requests)}</td><td>${fmt(r.errors)}</td><td>${(r.errors/r.requests*100).toFixed(2)}%</td><td>${r.p95_ms===null?'<span class="warn-pill pill">Missing</span>':fmt(r.p95_ms)+' ms'}</td><td class="${r.cost_valid?'':'bad-val'}">${r.cost_valid?money(r.cost_usd):'<span class="warn-pill pill">Invalid</span>'}</td></tr>`).join('');
+      $('pageLabel').textContent=ordered.length?`${start+1}–${Math.min(start+pageSize,ordered.length)} of ${ordered.length}`:'0 records';
+      $('prevPage').disabled=currentPage===0; $('nextPage').disabled=currentPage>=pageCount-1;
+    }
+    let timer; for(const id of ['service','from','to'])$(id).addEventListener('change',()=>{currentPage=0;load()}); $('q').addEventListener('input',()=>{clearTimeout(timer);currentPage=0;timer=setTimeout(load,180)});
+    $('pageSize').addEventListener('change',()=>{currentPage=0;drawRows(displayedRecords)});
+    $('prevPage').addEventListener('click',()=>{currentPage--;drawRows(displayedRecords)}); $('nextPage').addEventListener('click',()=>{currentPage++;drawRows(displayedRecords)});
+    $('reset').addEventListener('click',()=>{$('service').value='all';$('from').value='';$('to').value='';$('q').value='';currentPage=0;load()});
+    load().catch(e=>{$('tableCount').textContent='Could not load data';console.error(e)});
+  </script>
+</body>
+</html>
